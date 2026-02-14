@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Neon Analog Clock</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #0e0a0b, #d6d0cf);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            font-family: sans-serif;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position:0% 50%; }
+            50% { background-position:100% 50%; }
+            100% { background-position:0% 50%; }
+        }
+
+        .clock {
+            width: 300px;
+            height: 300px;
+            border: 8px solid #240a66;
+            border-radius: 50%;
+            background: rgba(0,0,0,0.2);
+            box-shadow:
+                0 0 20px #111414,
+                0 0 40px #c7dc0b,
+                0 0 60px #0f1010;
+            position: relative;
+        }
+
+        /* Common hand style */
+        .hand {
+            width: 50%;
+            height: 4px;
+            background: #fff;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform-origin: 0% 50%;
+            transform: rotate(90deg);
+            border-radius: 2px;
+            box-shadow: 0 0 10px #e30909, 0 0 20px #0c030c;
+        }
+
+        .hour {
+            width: 35%;
+            height: 6px;
+        }
+
+        .minute {
+            width: 45%;
+            height: 4px;
+        }
+
+        .second {
+            width: 48%;
+            height: 2px;
+            background: #ff00ff;
+        }
+
+        /* Center dot */
+        .center-dot {
+            width: 14px;
+            height: 14px;
+            background: #fff;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            box-shadow: 0 0 15px #131515, 0 0 20px #150f15;
+        }
+    </style>
+</head>
+<body>
+
+<div class="clock">
+    <div class="hand hour" id="hour"></div>
+    <div class="hand minute" id="minute"></div>
+    <div class="hand second" id="second"></div>
+    <div class="center-dot"></div>
+</div>
+
+<script>
+    function updateClock() {
+        const now = new Date();
+        const sec = now.getSeconds();
+        const min = now.getMinutes();
+        const hr = now.getHours();
+
+        // Calculate rotation angles
+        const secDeg = sec * 6; // 360 / 60
+        const minDeg = min * 6 + sec * 0.1; // 360/60 + small movement
+        const hrDeg = hr * 30 + min * 0.5; // 360/12 + small movement
+
+        document.getElementById("second").style.transform = `rotate(${secDeg}deg)`;
+        document.getElementById("minute").style.transform = `rotate(${minDeg}deg)`;
+        document.getElementById("hour").style.transform = `rotate(${hrDeg}deg)`;
+    }
+
+    setInterval(updateClock, 1000);
+    updateClock(); // initialize immediately
+</script>
+
+</body>
+</html>
+
